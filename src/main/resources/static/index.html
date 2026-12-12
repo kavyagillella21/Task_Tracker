@@ -495,7 +495,7 @@
 
   function uid() { return 't' + Date.now() + Math.random().toString(36).slice(2, 7); }
 
-  function loadtasks()
+  function loadTasks()
   {
     fetch('/api/tasks')
     .then(function(response){ return response.json(); })
@@ -596,9 +596,8 @@
   }
 
   function remove(id) {
-    tasks = tasks.filter(function (t) { return t.id !== id; });
-    save();
-    render();
+    fetch('/api/tasks/' + id, {method: 'DELETE'})
+    .then(function () {loadTasks()});
   }
 
   document.getElementById('addBtn').addEventListener('click', add);
@@ -611,7 +610,7 @@
     render();
   });
 
-  loadtasks();
+  loadTasks();
 })();
 </script>
 </body>
