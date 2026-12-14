@@ -611,9 +611,10 @@
 
 
   document.getElementById('clearDone').addEventListener('click', function () {
-    tasks = tasks.filter(function (t) { return !t.done; });
-    save();
-    render();
+    var finished = tasks.filter(function(t) {return t.status === 'DONE'; });
+    Promise.all(finished.map(function (t){
+      return fetch('/api/tasks/' + t.id, { method: 'DELETE' });
+    })).then(function () { loadTasks(); });
   });
 
   loadTasks();
