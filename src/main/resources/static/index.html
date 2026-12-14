@@ -589,10 +589,16 @@
 
   function setStatus(id, status) {
     for (var i = 0; i < tasks.length; i++) {
-      if (tasks[i].id === id) { tasks[i].status = status; break; }
+      if (tasks[i].id === id) { 
+        fetch('/api/tasks/'+ id, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({name: tasks[i].name, description: tasks[i].description, status: status})
+        })
+        .then(function(){loadTasks(); })
+        break;
+      }
     }
-    save();
-    render();
   }
 
   function remove(id) {
