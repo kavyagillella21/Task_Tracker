@@ -453,12 +453,10 @@
       </div>
     </div>
 
-    <div class="signature">— tasks are saved in your browser —</div>
   </div>
 
 <script>
 (function () {
-  var STORAGE_KEY = 'tasktracker-v1';
 
   var samples = [{ id: 't1', name: 'Example task — use To do, Doing or Done on the right', status: 'TO_DO' },
           { id: 't2', name: 'Another task — hover and press × to delete', status: 'IN_PROGRESS' }];
@@ -471,29 +469,6 @@
   var statsEl = document.getElementById('stats');
   var statTextEl = document.getElementById('statText');
   var progressFillEl = document.getElementById('progressFill');
-
-  function load() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        return [
-          { id: 't1', name: 'Example task — use To do, Doing or Done on the right', status: 'TO_DO' },
-          { id: 't2', name: 'Another task — hover and press × to delete', status: 'IN_PROGRESS' }
-        ];
-      }
-      var parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return [];
-      return parsed.map(function (t) {
-        return { id: t.id, name: t.name, status: t.status || (t.done ? 'DONE' : 'TO_DO') };
-      });
-    } catch (e) { return []; }
-  }
-
-  function save() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); } catch (e) {}
-  }
-
-  function uid() { return 't' + Date.now() + Math.random().toString(36).slice(2, 7); }
 
   function loadTasks()
   {
